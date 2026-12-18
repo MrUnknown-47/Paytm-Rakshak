@@ -1,0 +1,111 @@
+# Reason-code and decision templates (English + Hindi).
+# Customer-facing text is deterministic and never depends on the LLM.
+# Placeholders: {fanin} {ratio} {hours_sim} {hours_pwd} {tenure} {mins} {limit} {cnt_1h} {agent_new}
+reasons:
+  R_NEW_RECIPIENT:
+    en: "You have never sent money to this UPI ID or number before."
+    hi: "आपने पहले कभी इस UPI ID या नंबर पर पैसे नहीं भेजे हैं।"
+  R_RECIPIENT_HIGH_FANIN:
+    en: "{fanin} different new senders paid this UPI ID or number in the last 24 hours."
+    hi: "पिछले 24 घंटों में {fanin} नए लोगों ने इस UPI ID या नंबर पर पैसे भेजे हैं।"
+  R_UNUSUAL_AMOUNT:
+    en: "This amount is about {ratio}× larger than your usual UPI transfers."
+    hi: "यह राशि आपके सामान्य UPI लेन-देन से लगभग {ratio} गुना अधिक है।"
+  R_ROUND_AMOUNT:
+    en: "Sending a round amount to an unfamiliar UPI ID is common in prize or processing-fee scams."
+    hi: "अनजान UPI ID पर गोल राशि (राउंड अमाउंट) भेजना अक्सर इनाम या प्रोसेसिंग शुल्क वाले घोटालों में देखा जाता है।"
+  R_UNUSUAL_HOUR:
+    en: "You rarely make UPI transactions at this time of day."
+    hi: "आप आमतौर पर दिन या रात के इस समय UPI लेन-देन नहीं करते हैं।"
+  R_NEW_DEVICE:
+    en: "This payment is coming from a phone that was only recently linked to your account."
+    hi: "यह भुगतान एक ऐसे फ़ोन से किया जा रहा है जो हाल ही में आपके खाते से जुड़ा है।"
+  R_SIM_SWAP_RECENT:
+    en: "Your SIM card was replaced {hours_sim} hours ago."
+    hi: "आपका सिम कार्ड {hours_sim} घंटे पहले बदला गया था।"
+  R_PASSWORD_RESET_RECENT:
+    en: "Your UPI PIN or app passcode was reset {hours_pwd} hours ago."
+    hi: "आपका UPI PIN या ऐप पासकोड {hours_pwd} घंटे पहले रीसेट किया गया था।"
+  R_LOCATION_CHANGE:
+    en: "This payment is being initiated from a different city or region than usual."
+    hi: "यह भुगतान आपके सामान्य स्थान से अलग क्षेत्र या शहर से किया जा रहा है।"
+  R_YOUNG_RECIPIENT_ACCOUNT:
+    en: "The receiving UPI handle or wallet was created only {tenure} days ago."
+    hi: "पैसा प्राप्त करने वाला खाता या UPI हैंडल केवल {tenure} दिन पहले बना था।"
+  R_MULE_NETWORK:
+    en: "The receiving account is connected to accounts that collect funds from many users and withdraw them rapidly."
+    hi: "प्राप्तकर्ता खाता ऐसे खातों के नेटवर्क से जुड़ा है जो कई लोगों से पैसे लेकर तुरंत निकाल लेते हैं।"
+  R_RAPID_FORWARDING:
+    en: "The receiving account forwards almost all incoming funds within a few hours."
+    hi: "प्राप्तकर्ता खाता आने वाले लगभग सभी पैसों को कुछ ही घंटों में आगे भेज देता है।"
+  R_RAPID_CASHOUT_AFTER_INFLOW:
+    en: "Funds are being transferred or withdrawn {mins} minutes after arriving."
+    hi: "पैसा आने के केवल {mins} मिनट बाद ही उसे आगे भेजा या निकाला जा रहा है।"
+  R_REFUND_PATTERN:
+    en: "An unknown sender recently sent you money. Scammers often claim a wrong transfer and pressure you for a larger 'refund' — check your real UPI balance first."
+    hi: "हाल ही में किसी अनजान व्यक्ति ने आपको पैसे भेजे हैं। ठग अक्सर 'गलती से पैसे आने' का बहाना बनाकर ज़्यादा 'रिफ़ंड' मांगते हैं — पहले ऐप में अपना असली बैलेंस जांचें।"
+  R_STRUCTURING:
+    en: "Repeated payouts just below the ₹{limit} threshold."
+    hi: "₹{limit} की सीमा से ठीक नीचे बार-बार पैसे निकाले या भेजे जा रहे हैं।"
+  R_HIGH_VELOCITY:
+    en: "Many transfers in a short period ({cnt_1h} in the last hour)."
+    hi: "बहुत कम समय में कई लेन-देन हुए हैं (पिछले एक घंटे में {cnt_1h})।"
+  R_BEHAVIOUR_ANOMALY:
+    en: "This payment differs sharply from your normal spending pattern."
+    hi: "यह लेन-देन आपके सामान्य भुगतान पैटर्न से काफ़ी अलग दिखाई दे रहा है।"
+  R_NEW_ACCOUNT:
+    en: "Your account is relatively new, so unusual transfers receive extra verification."
+    hi: "आपका खाता नया है, इसलिए असामान्य लेन-देन की अतिरिक्त जांच की जाती है।"
+  R_ON_CALL:
+    en: "You appear to be on a live phone call while paying a new recipient. Scammers often stay on the line to rush or mislead you."
+    hi: "आप नए प्राप्तकर्ता को पैसे भेजते समय फ़ोन कॉल पर हैं। ठग अक्सर कॉल पर रहकर जल्दबाज़ी कराते हैं या गुमराह करते हैं।"
+  R_AGENT_FRESH_CASHOUT:
+    en: "Funds credited {mins} minutes ago are being withdrawn through a payout point almost in full."
+    hi: "{mins} मिनट पहले आए पैसे लगभग पूरे के पूरे तुरंत निकाले जा रहे हैं।"
+  R_AGENT_VELOCITY:
+    en: "This payout endpoint is seeing an unusually high surge of first-time senders ({agent_new} in the last hour)."
+    hi: "इस भुगतान या कैश-आउट बिंदु पर पिछले एक घंटे में कई नए उपयोगकर्ता ({agent_new}) एक साथ लेन-देन कर रहे हैं।"
+  R_ATO_COMBO:
+    en: "Recent SIM change + new phone + large transfer: this strongly matches account-takeover patterns."
+    hi: "हाल में सिम बदलाव + नया फ़ोन + बड़ा लेन-देन: यह अकाउंट टेकओवर (खाता कब्ज़ा) के पैटर्न से मेल खाता है।"
+  R_FAKE_SCREENSHOT_CLAIM:
+    en: "Payee claims a payment screenshot was sent, yet no verified credit exists and they are asking for money back."
+    hi: "सामने वाला व्यक्ति पेमेंट स्क्रीनशॉट दिखाकर पैसे भेजने का दावा कर रहा है, लेकिन वास्तविक बैलेंस की पुष्टि नहीं हुई है।"
+  R_SUSPICIOUS_QR:
+    en: "This QR code is unverified or points to a newly seen handle. Remember: scanning a QR code is only for paying, never for receiving money."
+    hi: "यह QR कोड असत्यापित है या संदिग्ध हैंडल से जुड़ा है। याद रखें: QR कोड स्कैन करने से पैसे जाते हैं, मिलते नहीं हैं।"
+  R_UPI_COLLECT_SCAM:
+    en: "This is an incoming UPI Collect request from an unfamiliar handle. Approving it and entering your UPI PIN debits your account."
+    hi: "यह एक अनजान UPI हैंडल से आया 'कलेक्ट रिक्वेस्ट' है। इसे स्वीकार कर UPI PIN डालने पर आपके खाते से पैसे कट जाएंगे, मिलेंगे नहीं।"
+  R_FAKE_SUPPORT_IMPERSONATION:
+    en: "This pattern matches fake customer support or KYC/account-block impersonation. Never send money or share OTP/UPI PIN to 'verify' an account."
+    hi: "यह फ़र्ज़ी कस्टमर सपोर्ट या KYC/खाता बंद होने की धमकी जैसा लग रहा है। खाता सत्यापित करने के नाम पर कभी पैसे न भेजें और न OTP या UPI PIN साझा करें।"
+  R_SUSPICIOUS_VPA:
+    en: "This UPI ID shows suspicious naming patterns (such as prize, refund, or support keywords) or is flagged across related incidents."
+    hi: "इस UPI ID का नाम संदिग्ध पैटर्न (जैसे इनाम, रिफ़ंड या सपोर्ट) जैसा दिखता है या यह अन्य संदिग्ध घटनाओं से जुड़ा पाया गया है।"
+  R_PHISHING_URL_LINKED:
+    en: "This payment request is associated with an unverified external link or short URL often used in UPI phishing."
+    hi: "यह भुगतान अनुरोध एक असत्यापित बाहरी लिंक या संदिग्ध URL से जुड़ा है, जिसका उपयोग अक्सर UPI फ़िशिंग में होता है।"
+
+decisions:
+  ALLOW:
+    title:
+      en: "Transfer looks safe"
+      hi: "लेन-देन सुरक्षित प्रतीत होता है"
+    body:
+      en: "No unusual risk found based on available signals."
+      hi: "उपलब्ध संकेतों के आधार पर कोई असामान्य जोखिम नहीं मिला।"
+  WARN:
+    title:
+      en: "Warning: This transaction appears suspicious"
+      hi: "सावधान! यह लेन-देन संदिग्ध लग रहा है। आगे बढ़ने से पहले प्राप्तकर्ता की पुष्टि करें।"
+    body:
+      en: "Verify the recipient carefully before continuing. Genuine support never asks for a fee, UPI PIN, OTP, or QR scan to receive money. You can cancel or pause to decide later."
+      hi: "कोई भी वैध सहायता टीम पैसे या रिफ़ंड पाने के लिए आपसे शुल्क नहीं मांगती और न ही UPI PIN, OTP या QR स्कैन करने को कहती है। यदि कोई फ़ोन पर जल्दबाज़ी कर रहा है, तो कॉल काट दें। आप भुगतान रद्द कर सकते हैं या रुककर जांच कर सकते हैं।"
+  HOLD:
+    title:
+      en: "Transfer paused for your safety"
+      hi: "आपका खाता जोखिम में हो सकता है। कृपया भुगतान करने से पहले जानकारी की पुष्टि करें।"
+    body:
+      en: "Paytm Rakshak paused this transfer for verification. Your money has not left your account. Never share OTPs, UPI PINs, or passwords with anyone. If suspicious, cancel and verify through official support."
+      hi: "Paytm Rakshak ने सुरक्षा जांच के लिए यह भुगतान अस्थायी रूप से रोक दिया है। आपके खाते से पैसे नहीं कटे हैं। किसी को भी OTP, UPI PIN या पासवर्ड न बताएं। यदि आपको संदेह है, तो आगे न बढ़ें और आधिकारिक ऐप सहायता से संपर्क करें।"

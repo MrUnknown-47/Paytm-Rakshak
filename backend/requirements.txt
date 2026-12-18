@@ -1,0 +1,28 @@
+# --- API ---
+fastapi==0.142.2
+uvicorn[standard]==0.30.6
+pydantic==2.9.2
+pydantic-settings==2.5.2
+SQLAlchemy==2.0.30
+alembic==1.16.5
+PyJWT==2.15.1
+PyYAML==6.0.3
+orjson==3.11.9
+python-multipart==0.0.32
+# --- Data / ML ---
+numpy==2.2.6
+pandas==2.3.3
+pyarrow==23.0.1
+scikit-learn==1.7.2
+lightgbm==4.7.0
+networkx==3.4.2
+joblib==1.5.3
+# --- GenAI (optional at runtime; template fallback when absent/unconfigured) ---
+anthropic==1.11.0
+# --- Optional infra (used only when the env var is set) ---
+redis==5.0.8
+psycopg[binary]==3.2.3
+# --- Tests ---
+pytest==9.1.1
+httpx==0.28.1
+fakeredis[lua]==2.26.2
